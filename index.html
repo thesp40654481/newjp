@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>20대 일본 갓성비 여행 가이드 | 남형주</title>
+  <meta name="description" content="20대 초반을 위한 일본 저가 여행 가이드. 도쿄와 오사카 여행 꿀팁, 항공권, 쇼핑 리스트." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="navbar" class="navbar scrolled">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">HJ Travel</a>
+      <ul class="nav-links">
+        <li><a href="#about">에디터 소개</a></li>
+        <li><a href="#tips">여행 꿀팁</a></li>
+        <li><a href="#tokyo">도쿄</a></li>
+        <li><a href="#osaka">오사카</a></li>
+        <li><a href="#guestbook">방명록</a></li>
+        <li><a href="#contact" class="nav-cta">질문하기</a></li>
+      </ul>
+      <button class="nav-menu-btn" id="menuBtn" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="mobileMenu">
+      <a href="#about" class="mobile-link">에디터 소개</a>
+      <a href="#tips" class="mobile-link">여행 꿀팁</a>
+      <a href="#tokyo" class="mobile-link">도쿄</a>
+      <a href="#osaka" class="mobile-link">오사카</a>
+      <a href="#guestbook" class="mobile-link">방명록</a>
+      <a href="#contact" class="mobile-link">질문하기</a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="main-content">
+  
+    <!-- HERO (HOME) PAGE -->
+    <section id="home" class="page-section hero active" style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url('assets/japan_wallpaper.png');">
+      <div class="hero-content">
+        <p class="hero-eyebrow fade-up">20대를 위한 일본 여행 바이블</p>
+        <h1 class="hero-title fade-up delay-1">적게 쓰고<br /><span class="gradient-text">많이 누리는 일본 여행.</span></h1>
+        <p class="hero-sub fade-up delay-2">작년 일본만 8번, 25년 일본 구매대행 대표 남형주의 실전 압축 가이드</p>
+        <div class="hero-actions fade-up delay-3">
+          <a href="#tokyo" class="btn-primary page-link">도쿄 가이드</a>
+          <a href="#osaka" class="btn-ghost page-link">오사카 가이드</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section section section-about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-img-wrap">
+            <div class="about-img-blob">
+              <img src="assets/profile.png" alt="남형주 사진" class="about-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+              <div class="about-img-fallback">
+                <span>HJ</span>
+              </div>
+            </div>
+            <div class="about-badge">
+              <span class="badge-dot"></span>
+              <span>작년 일본 방문 8회</span>
+            </div>
+          </div>
+          <div class="about-text">
+            <p class="section-eyebrow">About Editor</p>
+            <h2 class="section-title">안녕하세요,<br />남형주입니다.</h2>
+            <p class="about-desc">20대 초반, 지갑은 가볍지만 경험은 풍부해야 하잖아요? <br />2025년 일본 구매대행 사업을 운영하며 터득한 '진짜 현지 물가'와 작년에만 일본을 8번 오가며 몸으로 부딪혀 알게 된 <b>초가성비 생존 여행법</b>을 공유합니다.</p>
+            <div class="about-info-grid">
+              <div class="info-item">
+                <span class="info-icon">✈️</span>
+                <div>
+                  <p class="info-label">여행 스타일</p>
+                  <p class="info-value">가성비, 현지인 맛집, 쇼핑</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <span class="info-icon">💼</span>
+                <div>
+                  <p class="info-label">이력</p>
+                  <p class="info-value">25년 일본 구매대행 사업</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVEL TIPS PAGE -->
+    <section id="tips" class="page-section section section-tips">
+      <div class="container">
+        <p class="section-eyebrow center">Mastering Japan</p>
+        <h2 class="section-title center">일본 여행 꿀팁 총정리</h2>
+        <p class="section-sub center">출국 전 필수 준비물부터 경비 절약 팁까지</p>
+        
+        <div class="tips-grid">
+          <!-- VJW (New Addition) -->
+          <div class="tip-card vjw-card">
+            <div class="tip-icon">🛂</div>
+            <h3>비짓 재팬 웹 (필수)</h3>
+            <ul>
+              <li><strong>하루 전 등록:</strong> 원활한 일본 입국 수속을 위해 출국 <strong>최소 하루 전</strong>에 반드시 등록을 완료해야 합니다.</li>
+              <li>QR 코드 두 개(입국심사, 세관신고)를 미리 캡처해두면 편합니다.</li>
+              <li class="mt-2"><a href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" class="vjw-link">비짓 재팬 웹 공식 홈페이지 가기 ↗</a></li>
+            </ul>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🎫</div>
+            <h3>항공권 예매 & 비교 사이트</h3>
+            <ul>
+              <li><strong>가격 비교:</strong> 화요일 2~4시가 대체로 저렴합니다. 아래 사이트에서 교차 비교하세요.
+                <div class="link-tags mt-2">
+                  <a href="https://www.skyscanner.co.kr/" target="_blank" rel="noopener" class="tag-link">스카이스캐너</a>
+                  <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener" class="tag-link">트립닷컴</a>
+                  <a href="https://www.072.com/" target="_blank" rel="noopener" class="tag-link">땡처리닷컴</a>
+                </div>
+              </li>
+              <li><strong>항공사 공식 홈페이지:</strong> 항공사 자체 특가(찜특가, 진마켓 등)는 공홈이 제일 쌉니다.
+                <div class="link-tags mt-2">
+                  <a href="https://www.jejuair.net/" target="_blank" rel="noopener" class="tag-link">제주항공</a>
+                  <a href="https://www.jinair.com/" target="_blank" rel="noopener" class="tag-link">진에어</a>
+                  <a href="https://www.twayair.com/" target="_blank" rel="noopener" class="tag-link">티웨이항공</a>
+                  <a href="https://www.koreanair.com/" target="_blank" rel="noopener" class="tag-link">대한항공</a>
+                  <a href="https://flyasiana.com/" target="_blank" rel="noopener" class="tag-link">아시아나항공</a>
+                </div>
+              </li>
+              <li><strong>수하물 조절:</strong> 출국 시엔 위탁 없이, 귀국 시에만 위탁수하물을 추가하면 비용을 아낄 수 있습니다.</li>
+            </ul>
+          </div>
+          
+          <div class="tip-card">
+            <div class="tip-icon">📅</div>
+            <h3>여행 추천 시기</h3>
+            <ul>
+              <li><strong>극성수기 회피:</strong> 골든위크(4월 말~5월 초), 오본(8월 중순), 연말연시는 피하는 것이 상책입니다.</li>
+              <li><strong>최고의 시기:</strong> 11월 늦가을이나 5월 중순~6월 초가 날씨도 좋고 항공권도 합리적입니다.</li>
+            </ul>
+          </div>
+          
+          <div class="tip-card">
+            <div class="tip-icon">💴</div>
+            <h3>환전 및 결제</h3>
+            <ul>
+              <li><strong>트래블로그 / 트래블월렛:</strong> 수수료 없이 필요할 때 충전해서 쓰세요. 현지 세븐일레븐 ATM 출금 수수료도 무료!</li>
+              <li><strong>현금 비중 30%:</strong> 노포 맛집 등은 여전히 현금만 받는 곳이 많습니다.</li>
+            </ul>
+          </div>
+
+          <div class="tip-card">
+            <div class="tip-icon">🛍️</div>
+            <h3>쇼핑 리스트</h3>
+            <ul>
+              <li><strong>서브컬처 & 의류:</strong> 팝마트(POP MART), 베이프(BAPE) 등 인기 브랜드에서 저렴하게 득템하세요.</li>
+              <li><strong>면세 팁:</strong> 매장에서 5,500엔 이상 구매 시 텍스프리를 꼭 받으세요. (여권 필수)</li>
+            </ul>
+            <img src="assets/shopping.jpg" alt="일본 쇼핑 인증샷" style="margin-top: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); width: 100%; aspect-ratio: 4/3; object-fit: cover;" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOKYO PAGE -->
+    <section id="tokyo" class="page-section section section-tokyo">
+      <div class="container">
+        <p class="section-eyebrow">City Guide</p>
+        <h2 class="section-title">도쿄 (Tokyo)</h2>
+        <p class="vision-lead">트렌드와 서브컬처가 공존하는 핫플레이스.</p>
+        
+        <div class="city-grid">
+          <div class="city-img-card">
+            <img src="assets/tokyo_street.jpg" alt="도쿄 거리" />
+          </div>
+          <div class="city-content">
+            <div class="info-block">
+              <h3>📍 가볼 만한 곳 (명소 & 쇼핑)</h3>
+              <ul>
+                <li><strong>시부야 & 하라주쿠:</strong> 20대 패션의 성지. 스크램블 교차로와 미야시타 파크는 필수 코스.</li>
+                <li><strong>아키하바라:</strong> 피규어, 전자기기, 서브컬처 (구매대행 핫스팟).</li>
+                <li><strong>아사쿠사:</strong> 일본 전통 느낌을 물씬 느낄 수 있는 센소지와 주변 길거리 음식.</li>
+              </ul>
+            </div>
+            <div class="info-block">
+              <h3>🍜 현지인 찐 맛집 / 핫플</h3>
+              <ul>
+                <li><strong>신주쿠 오모이데요코초:</strong> 퇴근 후 직장인들이 모이는 꼬치구이 골목. 좁지만 분위기 깡패.</li>
+                <li><strong>이케부쿠로 라멘 거리:</strong> 가성비 넘치고 진한 국물의 로컬 라멘집이 즐비합니다.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OSAKA PAGE -->
+    <section id="osaka" class="page-section section section-osaka">
+      <div class="container">
+        <p class="section-eyebrow">City Guide</p>
+        <h2 class="section-title">오사카 (Osaka)</h2>
+        <p class="vision-lead">먹다 망한다는 쿠이다오레의 도시. 화려하고 친근한 곳.</p>
+        
+        <div class="city-grid reverse">
+          <div class="city-content">
+            <div class="info-block">
+              <h3>📍 가볼 만한 곳 (명소 & 쇼핑)</h3>
+              <ul>
+                <li><strong>도톤보리 & 신사이바시:</strong> 글리코상 앞 인증샷은 기본. 끝없이 이어지는 쇼핑 아케이드.</li>
+                <li><strong>오사카 성:</strong> 아름다운 랜드마크. 주변 공원 산책도 강력 추천.</li>
+                <li><strong>우메다 스카이 빌딩:</strong> 아름다운 오사카 야경을 저렴하게 즐길 수 있는 곳.</li>
+              </ul>
+            </div>
+            <div class="info-block">
+              <h3>🐙 현지인 찐 맛집 / 핫플</h3>
+              <ul>
+                <li><strong>우라난바 (뒷골목 난바):</strong> 관광객보다 현지 2030이 많이 찾는 트렌디하고 저렴한 이자카야 골목.</li>
+                <li><strong>쿠로몬 시장:</strong> 싱싱한 해산물과 길거리 음식을 먹으면서 돌아다니기 좋은 곳.</li>
+              </ul>
+            </div>
+            <div class="info-block">
+              <h3>🚅 근교 일정 추천 (교토)</h3>
+              <ul>
+                <li><strong>4박 5일 이상이라면:</strong> 일정 중 <strong>교토 1박 2일</strong> 추가를 강력 추천합니다! (오사카에서 전철로 약 50분)</li>
+                <li><em>(※ 교토 여행 핵심 코스 및 핫플 정보는 곧 업데이트됩니다)</em></li>
+              </ul>
+            </div>
+          </div>
+          <div class="city-img-grid">
+            <div class="city-img-card main-img"><img src="assets/harukas.jpg" alt="오사카 아베노 하루카스 전망대" /></div>
+            <div class="city-img-card"><img src="assets/glico.jpg" alt="도톤보리 글리코상" /></div>
+            <div class="city-img-card"><img src="assets/tennoji.jpg" alt="덴노지 거리 풍경" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUESTBOOK PAGE -->
+    <section id="guestbook" class="page-section section section-guestbook">
+      <div class="container">
+        <p class="section-eyebrow center">Community</p>
+        <h2 class="section-title center">여행 질문 & 방명록</h2>
+        <p class="section-sub center">궁금한 점이나 다녀온 후기를 남겨주세요!</p>
+        <div class="guestbook-wrap">
+          <div class="guestbook-form-wrap">
+            <form id="guestbookForm" class="guestbook-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="gbName">이름 <span class="required">*</span></label>
+                  <input type="text" id="gbName" placeholder="홍길동" required />
+                </div>
+                <div class="form-group">
+                  <label for="gbEmail">이메일 (선택)</label>
+                  <input type="email" id="gbEmail" placeholder="example@email.com" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="gbMsg">메시지 <span class="required">*</span></label>
+                <textarea id="gbMsg" rows="4" placeholder="여행 관련 질문이나 방명록을 적어 주세요..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary full" id="gbSubmit">메시지 남기기</button>
+            </form>
+          </div>
+          <div class="guestbook-list" id="guestbookList">
+            <div class="gb-loading">메시지를 불러오는 중...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section id="contact" class="page-section section section-contact">
+      <div class="container">
+        <p class="section-eyebrow center">Contact</p>
+        <h2 class="section-title center">일대일 질문하기</h2>
+        <p class="section-sub center">더 디테일한 여행 루트나 질문이 있다면 연락주세요.</p>
+        <div class="contact-grid">
+          <a href="mailto:thesp1234@naver.com" class="contact-card">
+            <div class="contact-icon">✉️</div>
+            <h3>이메일</h3>
+            <p>thesp1234@naver.com</p>
+          </a>
+          <a href="tel:010-4065-4481" class="contact-card">
+            <div class="contact-icon">📱</div>
+            <h3>전화</h3>
+            <p>010-4065-4481</p>
+          </a>
+          <a href="https://instagram.com/thesp_0328" target="_blank" rel="noopener" class="contact-card">
+            <div class="contact-icon">📸</div>
+            <h3>인스타그램</h3>
+            <p>@thesp_0328</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="footer-logo">HJ Travel</span>
+        <p>남형주 · 20대 일본 갓성비 여행 가이드</p>
+      </div>
+      <div class="footer-right">
+        <p class="footer-copy">© 2026 Nam Hyung-ju. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script type="module" src="app.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

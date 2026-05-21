@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>20대 일본 갓성비 여행 가이드 | 남형주</title>
+  <title>20대 일본 가성비 여행 가이드 | 남형주</title>
   <meta name="description" content="20대 초반을 위한 일본 저가 여행 가이드. 도쿄와 오사카 여행 꿀팁, 항공권, 쇼핑 리스트." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,6 +11,58 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress"></div>
+  <div class="cursor-glow"></div>
+
+  <!-- INTRO ANIMATION OVERLAY -->
+  <div id="introOverlay" class="intro-overlay">
+    <div class="map-container">
+      <svg class="flight-paths" viewBox="0 0 800 400" width="100%" height="100%">
+        <!-- Paths -->
+        <path id="path-tokyo" d="M 150 200 Q 400 50 650 150" fill="transparent" stroke="rgba(255,59,48,0.4)" stroke-width="2" stroke-dasharray="5,5"/>
+        <path id="path-osaka" d="M 150 200 Q 350 300 550 270" fill="transparent" stroke="rgba(255,159,10,0.4)" stroke-width="2" stroke-dasharray="5,5"/>
+        
+        <!-- ICN Marker -->
+        <circle cx="150" cy="200" r="6" fill="#ff3b30">
+          <animate attributeName="r" values="6;10;6" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <text x="150" y="225" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle" font-family="Pretendard, sans-serif">SEOUL</text>
+
+        <!-- Tokyo Marker -->
+        <circle cx="650" cy="150" r="6" fill="#ff3b30" opacity="0">
+          <animate attributeName="opacity" to="1" begin="1.4s" dur="0.3s" fill="freeze"/>
+        </circle>
+        <text x="650" y="175" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle" opacity="0" font-family="Pretendard, sans-serif">
+          <animate attributeName="opacity" to="1" begin="1.4s" dur="0.3s" fill="freeze"/>
+          TOKYO
+        </text>
+
+        <!-- Osaka Marker -->
+        <circle cx="550" cy="270" r="6" fill="#ff9f0a" opacity="0">
+          <animate attributeName="opacity" to="1" begin="1.6s" dur="0.3s" fill="freeze"/>
+        </circle>
+        <text x="550" y="295" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle" opacity="0" font-family="Pretendard, sans-serif">
+          <animate attributeName="opacity" to="1" begin="1.6s" dur="0.3s" fill="freeze"/>
+          OSAKA
+        </text>
+
+        <!-- Planes -->
+        <text font-size="28">
+          <textPath href="#path-tokyo" startOffset="-10%">
+            <animate attributeName="startOffset" from="-10%" to="100%" begin="0.4s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"/>
+            ✈️
+          </textPath>
+        </text>
+        <text font-size="28">
+          <textPath href="#path-osaka" startOffset="-10%">
+            <animate attributeName="startOffset" from="-10%" to="100%" begin="0.6s" dur="1.2s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines="0.42 0 0.58 1"/>
+            ✈️
+          </textPath>
+        </text>
+      </svg>
+    </div>
+    <h2 class="intro-title">Ready for Japan?</h2>
+  </div>
 
   <!-- NAV -->
   <nav id="navbar" class="navbar scrolled">
@@ -46,9 +98,9 @@
       <div class="hero-content">
         <p class="hero-eyebrow fade-up">20대를 위한 일본 여행 바이블</p>
         <h1 class="hero-title fade-up delay-1">적게 쓰고<br /><span class="gradient-text">많이 누리는 일본 여행.</span></h1>
-        <p class="hero-sub fade-up delay-2">작년 일본만 8번, 25년 일본 구매대행 대표 남형주의 실전 압축 가이드</p>
+        <p class="hero-sub fade-up delay-2">작년 일본만 8번, 25년 일본 구매대행 남형주의 실전 압축 가이드</p>
         <div class="hero-actions fade-up delay-3">
-          <a href="#tokyo" class="btn-primary page-link">도쿄 가이드</a>
+          <a href="#tokyo" class="btn-ghost page-link">도쿄 가이드</a>
           <a href="#osaka" class="btn-ghost page-link">오사카 가이드</a>
         </div>
       </div>
@@ -100,71 +152,215 @@
       <div class="container">
         <p class="section-eyebrow center">Mastering Japan</p>
         <h2 class="section-title center">일본 여행 꿀팁 총정리</h2>
-        <p class="section-sub center">출국 전 필수 준비물부터 경비 절약 팁까지</p>
+        <p class="section-sub center">출국 전 필수 준비물부터 현지 문화까지 완벽 가이드</p>
         
-        <div class="tips-grid">
-          <!-- VJW (New Addition) -->
-          <div class="tip-card vjw-card">
-            <div class="tip-icon">🛂</div>
-            <h3>비짓 재팬 웹 (필수)</h3>
-            <ul>
-              <li><strong>하루 전 등록:</strong> 원활한 일본 입국 수속을 위해 출국 <strong>최소 하루 전</strong>에 반드시 등록을 완료해야 합니다.</li>
-              <li>QR 코드 두 개(입국심사, 세관신고)를 미리 캡처해두면 편합니다.</li>
-              <li class="mt-2"><a href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" class="vjw-link">비짓 재팬 웹 공식 홈페이지 가기 ↗</a></li>
+        <div class="shopping-districts" style="margin-top: 3rem;">
+          
+          <!-- 1. 준비물 & 앱 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>1. 출국 전 필수 준비물 & 스마트폰 앱</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>필수 다운로드 앱</strong> <br>일본 여행의 핵심인 구글 맵과 파파고는 꼭 미리 설치해두세요.
+                <div class="link-tags mt-2">
+                  <a href="https://www.google.co.kr/maps" target="_blank" class="tag-link">🗺️ 구글 맵 (Google Maps)</a>
+                  <a href="https://papago.naver.com/" target="_blank" class="tag-link">🗣️ 파파고 (Papago)</a>
+                </div>
+              </li>
+              <li><strong>비짓 재팬 웹 (필수)</strong> <br>원활한 입국 수속을 위해 출국 <strong>최소 하루 전</strong> 등록 완료 필수! (QR코드 캡처 권장) <br><a href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener" class="vjw-link mt-2">비짓 재팬 웹 공식 홈페이지 ↗</a></li>
+              <li><strong>여권 지참 및 관리</strong> <br>구청에서 발급 (약 5만 원, 7~8일 소요). 현지에서 유일한 신분증입니다. <em>(5년 내 2회 분실 시 재발급 심사가 까다로우니 절대 분실 주의!)</em></li>
             </ul>
           </div>
 
-          <div class="tip-card">
-            <div class="tip-icon">🎫</div>
-            <h3>항공권 예매 & 비교 사이트</h3>
-            <ul>
-              <li><strong>가격 비교:</strong> 화요일 2~4시가 대체로 저렴합니다. 아래 사이트에서 교차 비교하세요.
+          <!-- 2. 항공권 & 숙소 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>2. 항공권 & 숙소 최저가 예약 팁</h3>
+            </div>
+            <ul class="clean-list">
+
+              <!-- 가격 비교 -->
+              <li>
+                <strong>가격 비교 먼저!</strong><br>
+                화/수요일 출발이 가장 저렴하고, 특가는 화요일에 많이 풀립니다.
                 <div class="link-tags mt-2">
-                  <a href="https://www.skyscanner.co.kr/" target="_blank" rel="noopener" class="tag-link">스카이스캐너</a>
-                  <a href="https://kr.trip.com/flights/" target="_blank" rel="noopener" class="tag-link">트립닷컴</a>
-                  <a href="https://www.072.com/" target="_blank" rel="noopener" class="tag-link">땡처리닷컴</a>
+                  <a href="https://www.skyscanner.co.kr/" target="_blank" class="tag-link">스카이스캐너</a>
+                  <a href="https://kr.trip.com/flights/" target="_blank" class="tag-link">트립닷컴</a>
+                  <a href="https://www.072.com/" target="_blank" class="tag-link">땡처리닷컴</a>
                 </div>
               </li>
-              <li><strong>항공사 공식 홈페이지:</strong> 항공사 자체 특가(찜특가, 진마켓 등)는 공홈이 제일 쌉니다.
-                <div class="link-tags mt-2">
-                  <a href="https://www.jejuair.net/" target="_blank" rel="noopener" class="tag-link">제주항공</a>
-                  <a href="https://www.jinair.com/" target="_blank" rel="noopener" class="tag-link">진에어</a>
-                  <a href="https://www.twayair.com/" target="_blank" rel="noopener" class="tag-link">티웨이항공</a>
-                  <a href="https://www.koreanair.com/" target="_blank" rel="noopener" class="tag-link">대한항공</a>
-                  <a href="https://flyasiana.com/" target="_blank" rel="noopener" class="tag-link">아시아나항공</a>
+
+              <!-- 항공사 등급 분류 -->
+              <li style="grid-column: 1 / -1;">
+                <strong>✈️ 항공사 등급 분류 한눈에 보기</strong>
+                <div class="airline-class-grid">
+                  <div class="airline-class-card fsc">
+                    <div class="ac-label">FSC <span>풀 서비스</span></div>
+                    <p class="ac-desc">기내식·위탁수화물 기본 포함. 가격 높지만 서비스 굿.</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem; margin-top:0.6rem;">
+                      <a href="https://www.koreanair.com/" target="_blank" class="tag-link">대한항공</a>
+                      <a href="https://flyasiana.com/" target="_blank" class="tag-link">아시아나항공</a>
+                      <a href="https://www.jal.co.jp/kr/ko/" target="_blank" class="tag-link">JAL (일본항공)</a>
+                      <a href="https://www.ana.co.jp/ko/kr/" target="_blank" class="tag-link">ANA (전일본공수)</a>
+                    </div>
+                  </div>
+                  <div class="airline-class-card lcc">
+                    <div class="ac-label">LCC <span>저가 항공</span></div>
+                    <p class="ac-desc">가격 최저. 수하물·좌석 선택 등은 별도 결제 필수.</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem; margin-top:0.6rem;">
+                      <a href="https://www.jejuair.net/" target="_blank" class="tag-link">제주항공</a>
+                      <a href="https://www.jinair.com/" target="_blank" class="tag-link">진에어</a>
+                      <a href="https://www.twayair.com/" target="_blank" class="tag-link">티웨이항공</a>
+                      <a href="https://www.eastarjet.com/" target="_blank" class="tag-link">이스타항공</a>
+                      <a href="https://www.airseoul.com/" target="_blank" class="tag-link">에어서울</a>
+                      <a href="https://www.flypeach.com/kr/ko" target="_blank" class="tag-link" style="border-color:var(--accent);">🍑 피치항공 (오사카 최저가)</a>
+                      <a href="https://www.zipair.net/ko/" target="_blank" class="tag-link">ZIPAIR</a>
+                    </div>
+                  </div>
+                  <div class="airline-class-card hsc">
+                    <div class="ac-label">HSC <span>하이브리드</span></div>
+                    <p class="ac-desc">LCC보다 넓고 FSC보단 합리적. 중거리 최적 포지션.</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem; margin-top:0.6rem;">
+                      <a href="https://www.airpremiaen.com/ko/" target="_blank" class="tag-link">에어프레미아</a>
+                    </div>
+                  </div>
                 </div>
               </li>
-              <li><strong>수하물 조절:</strong> 출국 시엔 위탁 없이, 귀국 시에만 위탁수하물을 추가하면 비용을 아낄 수 있습니다.</li>
-            </ul>
-          </div>
-          
-          <div class="tip-card">
-            <div class="tip-icon">📅</div>
-            <h3>여행 추천 시기</h3>
-            <ul>
-              <li><strong>극성수기 회피:</strong> 골든위크(4월 말~5월 초), 오본(8월 중순), 연말연시는 피하는 것이 상책입니다.</li>
-              <li><strong>최고의 시기:</strong> 11월 늦가을이나 5월 중순~6월 초가 날씨도 좋고 항공권도 합리적입니다.</li>
-            </ul>
-          </div>
-          
-          <div class="tip-card">
-            <div class="tip-icon">💴</div>
-            <h3>환전 및 결제</h3>
-            <ul>
-              <li><strong>트래블로그 / 트래블월렛:</strong> 수수료 없이 필요할 때 충전해서 쓰세요. 현지 세븐일레븐 ATM 출금 수수료도 무료!</li>
-              <li><strong>현금 비중 30%:</strong> 노포 맛집 등은 여전히 현금만 받는 곳이 많습니다.</li>
+
+              <!-- 도쿄행 -->
+              <li style="grid-column: 1 / -1;">
+                <strong>🗼 도쿄행 노선별 직접 예매</strong>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.75rem;">
+                  <div>
+                    <p class="route-label">인천(ICN) → 나리타(NRT)</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem;">
+                      <a href="https://www.koreanair.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 대한항공</a>
+                      <a href="https://flyasiana.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 아시아나항공</a>
+                      <a href="https://www.ana.co.jp/ko/kr/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> ANA</a>
+                      <a href="https://www.jejuair.net/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 제주항공 ⚠️T3</a>
+                      <a href="https://www.jinair.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 진에어</a>
+                      <a href="https://www.twayair.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 티웨이항공</a>
+                      <a href="https://www.eastarjet.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 이스타항공</a>
+                      <a href="https://www.airseoul.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 에어서울</a>
+                      <a href="https://www.zipair.net/ko/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> ZIPAIR</a>
+                      <a href="https://www.airpremiaen.com/ko/" target="_blank" class="tag-link"><span class="badge-hsc">HSC</span> 에어프레미아</a>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="route-label">김포(GMP) → 하네다(HND)</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem;">
+                      <a href="https://www.koreanair.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 대한항공</a>
+                      <a href="https://flyasiana.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 아시아나항공</a>
+                      <a href="https://www.jal.co.jp/kr/ko/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> JAL</a>
+                      <a href="https://www.ana.co.jp/ko/kr/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> ANA</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+
+              <!-- 오사카행 -->
+              <li style="grid-column: 1 / -1;">
+                <strong>🏯 오사카행 노선별 직접 예매</strong>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.75rem;">
+                  <div>
+                    <p class="route-label">인천(ICN) → 간사이(KIX)</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem;">
+                      <a href="https://www.koreanair.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 대한항공</a>
+                      <a href="https://flyasiana.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 아시아나항공</a>
+                      <a href="https://www.jejuair.net/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 제주항공 ⚠️T2</a>
+                      <a href="https://www.jinair.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 진에어</a>
+                      <a href="https://www.twayair.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 티웨이항공</a>
+                      <a href="https://www.eastarjet.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 이스타항공</a>
+                      <a href="https://www.airseoul.com/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 에어서울</a>
+                      <a href="https://www.flypeach.com/kr/ko" target="_blank" class="tag-link" style="border-color:var(--accent);"><span class="badge-lcc">LCC</span> 🍑 피치항공 ⚠️T2</a>
+                    </div>
+                  </div>
+                  <div>
+                    <p class="route-label">김포(GMP) → 간사이(KIX)</p>
+                    <div class="link-tags" style="flex-direction:column; gap:0.35rem;">
+                      <a href="https://www.koreanair.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 대한항공</a>
+                      <a href="https://flyasiana.com/" target="_blank" class="tag-link"><span class="badge-fsc">FSC</span> 아시아나항공</a>
+                      <a href="https://www.jejuair.net/" target="_blank" class="tag-link"><span class="badge-lcc">LCC</span> 제주항공 ⚠️T2</a>
+                      <a href="https://www.flypeach.com/kr/ko" target="_blank" class="tag-link" style="border-color:var(--accent); background: rgba(200,55,74,0.08);"><span class="badge-lcc">LCC</span> 🍑 피치항공 ⚠️T2 &nbsp;<span style="font-size:0.7rem; color:var(--accent); font-weight:700;">👑 에디터 픽</span></a>
+                    </div>
+                    <p style="font-size:0.78rem; color:var(--accent-2); margin-top:0.6rem; line-height:1.5;">💬 <em>"오사카 갈 때 가격 보면 거의 피치항공이 제일 쌉니다. 저도 오사카 갈 때 대부분 피치 씁니다."</em></p>
+                  </div>
+                </div>
+              </li>
+
+              <!-- 주의사항 -->
+              <li style="grid-column: 1 / -1;">
+                <div class="warning-box">
+                  <p>⚠️ <strong>터미널 주의</strong> — 제주항공은 나리타 <strong>3터미널</strong>, 간사이 <strong>2터미널</strong> 사용. 피치항공도 간사이 <strong>2터미널</strong> 사용. 시내 진입 시 터미널 이동 동선을 반드시 체크하세요.</p>
+                </div>
+                <div class="warning-box" style="margin-top:0.6rem; border-color: rgba(212, 149, 90, 0.4); background: rgba(212, 149, 90, 0.06);">
+                  <p>🧳 <strong>LCC 위탁 수하물 주의</strong> — LCC 최저가 운임은 기본 위탁 수하물이 <strong>미포함</strong>일 확률이 높습니다. 예매 시 캐리어 아이콘 포함 여부를 반드시 확인하세요. (공항 현장 추가 시 비용 대폭 증가)</p>
+                </div>
+              </li>
+
+              <li><strong>숙소 예약 타이밍</strong> <br>성수기(3~4월, 11~12월)는 한 달 반 전 예약, 비수기는 출발 하루 전 땡처리가 저렴합니다.</li>
+              <li><strong>숙소 플랫폼 장단점</strong> <br>
+                <strong style="color: var(--accent);">👑 에디터 남형주가 가장 많이 쓰는 곳: <a href="https://www.agoda.com/" target="_blank" class="vjw-link" style="font-size:1.05rem;">아고다(Agoda) ↗</a></strong><br>
+                제가 <strong>가장 많이 사용하는 대표 플랫폼</strong>입니다. 방 개수가 압도적으로 많고 특가가 자주 뜹니다. (※ 수수료 방지를 위해 '지금 결제' 필수)<br>
+                그 외: 야놀자(한국어 고객센터 편리), 에어비앤비(초보자 비추천).
+              </li>
             </ul>
           </div>
 
-          <div class="tip-card">
-            <div class="tip-icon">🛍️</div>
-            <h3>쇼핑 리스트</h3>
-            <ul>
-              <li><strong>서브컬처 & 의류:</strong> 팝마트(POP MART), 베이프(BAPE) 등 인기 브랜드에서 저렴하게 득템하세요.</li>
-              <li><strong>면세 팁:</strong> 매장에서 5,500엔 이상 구매 시 텍스프리를 꼭 받으세요. (여권 필수)</li>
+
+
+          <!-- 3. 환전 & 교통 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>3. 환전, 결제 & 교통카드</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>트래블로그 카드 (하나카드)</strong> <br>실시간 환율 수수료 100% 우대. <strong>세븐일레븐 ATM 출금 수수료 무료!</strong> (로손, 패밀리마트는 수수료 발생)</li>
+              <li><strong>현금 지참 비중</strong> <br>요즘은 카드가 대세지만, 노포 맛집 등을 위해 4박 5일 기준 약 3만 엔(30%) 정도는 현금 지참을 권장합니다.</li>
+              <li><strong>모바일 스이카 (Suica)</strong> <br>아이폰 애플페이 지갑 앱에서 즉시 추가 가능. 지하철, 편의점, 자판기 등 범용성 최고! (일본 편의점에서 현금 충전 가능)</li>
+              <li><strong>갤럭시 유저 팁</strong> <br>공항에서 실물 스이카(초록 펭귄)나 웰컴 스이카(28일 한정)를 구매해 사용하세요.</li>
             </ul>
-            <img src="assets/shopping.jpg" alt="일본 쇼핑 인증샷" style="margin-top: 1.5rem; border-radius: var(--radius-sm); border: 1px solid var(--border); width: 100%; aspect-ratio: 4/3; object-fit: cover;" />
           </div>
+
+          <!-- 4. 데이터 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>4. 데이터: 로밍 vs 이심(eSIM)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>통신사 로밍</strong> <br>돈의 여유가 있다면 가장 빠르고 편리합니다. (미리 신청 후 현지에서 껐다 켜면 완료)</li>
+              <li><strong>이심 (eSIM) - 가성비 최고</strong> <br>
+                <strong style="color: var(--accent);">👑 에디터 남형주가 가장 많이 쓰는 곳: <a href="https://www.usimsa.com/" target="_blank" class="vjw-link" style="font-size:1.05rem;">유심사(Usimsa) ↗</a></strong><br>
+                무제한 요금제를 강력 추천합니다. 한국에서 미리 QR코드로 보조망을 등록해 'OFF' 해둔 뒤, 일본 공항 도착 직후 'ON'으로 켜주기만 하면 끝입니다.
+              </li>
+            </ul>
+          </div>
+
+          <!-- 5. 면세 & 관세 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>5. 텍스프리(면세) & 관세 자진신고</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>기본 텍스프리</strong> <br>돈키호테, 유니클로 등 매장에서 5,500엔 이상 구매 시 여권을 제시하면 10% 면세가 가능합니다.</li>
+              <li><strong>관세 자진신고</strong> <br>인당 면세 한도는 800달러입니다. 초과하는 명품/주류 등은 자진 신고 시 세금 30% 감면 혜택이 있습니다. <em>(미신고 적발 시 가산세 40~60% 폭탄)</em></li>
+              <li><strong>2026년 11월 변경 예정</strong> <br>일본 공항에서 직접 세금을 환급받는 형태로 면세 정책이 변경될 예정입니다.</li>
+            </ul>
+          </div>
+
+          <!-- 6. 문화 & 주의사항 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>6. 현지 식당 문화 및 주의사항</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>오토시 (자릿세)</strong> <br>일본 이자카야의 독특한 문화로, 현지인도 내는 기본 자릿세(400~600엔)입니다. 차별이 아니니 안심하세요.</li>
+              <li><strong>주문 매너</strong> <br>한국식 정문화("야채 빼주세요", "고수 빼주세요" 등) 커스텀 요구는 거의 불가능합니다. 무리한 요구 시 불이익을 받을 수 있으니 있는 그대로 즐기는 것이 매너입니다.</li>
+              <li><strong>바가지 요금 주의</strong> <br>시부야, 신주쿠 등 번화가 일부 기획성 가게에서 교묘하게 요금을 추가 청구하는 경우가 있으니 방문 전 구글 맵 리뷰를 꼭 확인하세요.</li>
+            </ul>
+          </div>
+
         </div>
       </div>
     </section>
@@ -176,28 +372,333 @@
         <h2 class="section-title">도쿄 (Tokyo)</h2>
         <p class="vision-lead">트렌드와 서브컬처가 공존하는 핫플레이스.</p>
         
-        <div class="city-grid">
-          <div class="city-img-card">
-            <img src="assets/tokyo_street.jpg" alt="도쿄 거리" />
+        <div class="city-img-card" style="margin-bottom: 2rem;">
+          <img src="assets/tokyo_street.jpg" alt="도쿄 거리" style="aspect-ratio: 21/9; object-fit: cover;" />
+        </div>
+
+        <div class="tab-menu">
+          <button class="tab-btn active" data-tab="tokyo-shopping">🛍️ 쇼핑 리스트</button>
+          <button class="tab-btn" data-tab="tokyo-food">🍜 맛집</button>
+          <button class="tab-btn" data-tab="tokyo-places">📍 가볼 만한 곳</button>
+          <button class="tab-btn" data-tab="tokyo-hotel">🏨 숙소 추천</button>
+        </div>
+
+        <!-- TAB CONTENT: Shopping -->
+        <div class="tab-content active" id="tokyo-shopping">
+
+          <!-- 📸 쇼핑 탭 사진 배너 -->
+          <div class="tab-photo-banner">
+            <img src="assets/tokyo/IMG_1573.JPEG" alt="도쿄역 야경" loading="lazy">
           </div>
-          <div class="city-content">
-            <div class="info-block">
-              <h3>📍 가볼 만한 곳 (명소 & 쇼핑)</h3>
-              <ul>
-                <li><strong>시부야 & 하라주쿠:</strong> 20대 패션의 성지. 스크램블 교차로와 미야시타 파크는 필수 코스.</li>
-                <li><strong>아키하바라:</strong> 피규어, 전자기기, 서브컬처 (구매대행 핫스팟).</li>
-                <li><strong>아사쿠사:</strong> 일본 전통 느낌을 물씬 느낄 수 있는 센소지와 주변 길거리 음식.</li>
-              </ul>
+
+          <div class="shopping-districts">
+          <!-- 1. 도쿄역 & 긴자 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>1. 도쿄역 & 긴자</h3>
+              <span class="dist-tag">프리미엄 & 백화점 중심</span>
             </div>
-            <div class="info-block">
-              <h3>🍜 현지인 찐 맛집 / 핫플</h3>
-              <ul>
-                <li><strong>신주쿠 오모이데요코초:</strong> 퇴근 후 직장인들이 모이는 꼬치구이 골목. 좁지만 분위기 깡패.</li>
-                <li><strong>이케부쿠로 라멘 거리:</strong> 가성비 넘치고 진한 국물의 로컬 라멘집이 즐비합니다.</li>
-              </ul>
+            <ul class="clean-list">
+              <li><strong>도쿄 미드타운 야에스 (1F)</strong> <br>포터(재고 넉넉/친절), 금자안경, 오니츠카 타이거 니폰메이드</li>
+              <li><strong>다이마루 백화점</strong> <br>도쿄역 직결 명품관, 1F 디저트 유명 <em>(여권 지참 시 화장품 5% 할인)</em></li>
+              <li><strong>도쿄 캐릭터 스트리트 (B1F)</strong> <br>헬로키티, 리라쿠마, 포켓몬, 치이카와, 지브리, 점프숍 등 총집합</li>
+              <li><strong>신마루노우치 / 마루노우치 빌딩</strong> <br>빔즈, 유나이티드 애로우즈, 노스페이스 퍼플라벨 등 감도 높은 편집숍 밀집</li>
+              <li><strong>이세이 마요노치 / 마츠야 긴자</strong> <br>바오바오백 득템 스팟 <em>(마츠야는 여권 5% 할인)</em></li>
+              <li><strong>한큐 멘즈 긴자</strong> <br>남성 패션 전문관 (꼼데, 코모리, 오라리 등 남성 브랜드 특화)</li>
+              <li><strong>미츠코시 / 긴자 식스</strong> <br>쾌적한 하이엔드 쇼핑환경. 아크테릭스, 노스페이스, 꼼데가르송 등</li>
+              <li><strong>유니클로 긴자점</strong> <br>12층 세계 최대 규모, 나만의 커스텀 티셔츠(UT) 제작 가능</li>
+              <li><strong>도버 스트리트 마켓 긴자 (DSMG)</strong> <br>슈프림, 베이프, 팔라스 등 <em>원래 면세 안되는 브랜드도 텍스프리 가능!</em></li>
+              <li><strong>로드숍 스팟</strong> <br>포터 클래식 본점(긴자 한정판), 캐피탈 긴자, 빔즈 플러스 등</li>
+            </ul>
+          </div>
+
+          <!-- 2. 신주쿠 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>2. 신주쿠</h3>
+              <span class="dist-tag">대형 백화점 & 쇼핑몰 중심</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>이세탄 백화점 / 이세탄 멘즈</strong> <br>일본 대표 명품 백화점. 남성관은 오라리, 베이프, 나나미카, 아프레세 등 필수 코스 <em>(5% 게스트 카드 발급)</em></li>
+              <li><strong>다카시마야 백화점</strong> <br>셀린느, 펜디 등 명품부터 포터, 노스페이스, 디즈니 스토어까지 한 번에 해결</li>
+              <li><strong>알펜 도쿄 (Alpen Tokyo)</strong> <br>3270평 대형 스포츠/아웃도어 성지. 노스페이스, 스노우피크, 콜맨 등 200개 이상 브랜드</li>
+              <li><strong>뉴먼 (NEWoMan) / 루미네 (1, 2, Est)</strong> <br>아페쎄, 뉴발란스, 빔즈, 투모로우랜드, 스투시 등 20~30대 라이프스타일 타겟 몰</li>
+              <li><strong>스포츠 & 가전 벨트</strong> <br>빅토리아 스포츠/골프 매장, 메가 돈키호테, 빅카메라(내부 유니클로, GU 입점)</li>
+            </ul>
+          </div>
+
+          <!-- 3. 오모테산도 & 하라주쿠 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>3. 오모테산도 & 하라주쿠</h3>
+              <span class="dist-tag">감도 높은 로드숍 & 스트릿 성지</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>아오야마 / 오모테산도 명품 거리</strong> <br>꼼데가르송, 오라리 플래그십 및 백화점 할인 제외 명품 브랜드 단독 매장 추천</li>
+              <li><strong>하라주쿠 스트릿 브랜드</strong> <br>슈프림, 스투시, 팔라스(면세 불가), 베이프 세컨 브랜드 AAPE 등 밀집</li>
+              <li><strong>휴먼 메이드 (Human Made)</strong> <br>라포레 1층 및 오프라인 스토어(블루보틀 협업 매장). 토요일 신상 발매일 득템 확률 높음</li>
+              <li><strong>노스페이스 / 골드윈 벨트</strong> <br>하라주쿠 일대에 노스페이스 재팬라인 매장 5개가 연이어 위치함</li>
+              <li><strong>빔즈 3대장 / 단(Danton) 도쿄</strong> <br>빔즈, 빔즈플러스, 빔즈보이 연달아 위치. 단 단독 매장도 제품 종류가 매우 다양함</li>
+              <li><strong>요시다 포터 오모테산도점</strong> <br>가장 크고 물건이 많은 대형 매장, 직원들이 매우 친절함</li>
+              <li><strong>하라카도 / 키디랜드 하라주쿠</strong> <br>24년 오픈한 하라카도 신상 랜드마크, 키디랜드는 건물 전체가 굿즈 천국(면세 가능)</li>
+            </ul>
+          </div>
+
+          <!-- 4. 시부야 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>4. 시부야</h3>
+              <span class="dist-tag">트렌디 패션 & 컬처</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>시부야 파르코 (PARCO)</strong> <br>휴먼메이드, 포터, 노스페이스 등 패션부터 6층 캐릭터존(닌텐도, 포켓몬 센터 등)까지 쇼핑의 중심</li>
+              <li><strong>시부야 힙스터 스트리트</strong> <br>슈프림, 스투시, 빔즈 멘, 프릭스 스토어 등 트렌디 스트릿 브랜드 밀집 구역</li>
+              <li><strong>미야시타 파크 / 키스(KITH)</strong> <br>옥상 공원 릴스 명소. KITH 매장에서 한정판 스니커즈와 티셔츠 추천</li>
+              <li><strong>세이부 백화점 / 시부야 히카리에</strong> <br>명품 및 대형 무인양품/로프트 입점. 히카리에는 뷰티/패션/레스토랑 복합시설</li>
+              <li><strong>스크램블 스퀘어 / 파르코 주변</strong> <br>야경 명소 시부야 스카이와 대형 베이프 매장, 몽벨, 메가 돈키호테 위치</li>
+            </ul>
+          </div>
+
+          <!-- 5. 다이칸야마 & 롯폰기 등 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>5. 다이칸야마 & 에비스 & 롯폰기</h3>
+              <span class="dist-tag">하루 코스 묶음 추천</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>다이칸야마 (시티보이 무드)</strong> <br>나나미카(nanamica) 3개 건물 필수 코스(친절, 면세 가능), 한적한 슈프림 다이칸야마점</li>
+              <li><strong>에비스 (캐피탈 성지)</strong> <br>에비스에만 캐피탈(KAPITAL) 컨셉 매장 3~4개 위치 <em>(면세 불가)</em>. 아웃도어 편집숍 소라(Sora) 추천</li>
+              <li><strong>롯폰기 힐즈 (캐피탈 면세)</strong> <br>유나이티드 애로우즈 입점. <em>가장 중요한 팁: 캐피탈 중 유일하게 롯폰기점에서만 면세 가능!</em></li>
+              <li><strong>나카메구로 (감성 편집숍)</strong> <br>원 LDK(1LDK), 커버코드, 마카웨어 플래그십 등 고품질 하이엔드 감성 브랜드 밀집</li>
+            </ul>
+          </div>
+
+          <!-- 6. 테마별 성지 -->
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>6. 테마별 성지</h3>
+              <span class="dist-tag">아메카지 / 빈티지 / 서브컬처</span>
+            </div>
+            <ul class="clean-list">
+              <li><strong>우에노 (아메카지 성지)</strong> <br>버즈 릭슨, 슈가케인, 토이즈 맥코이 등 복각 의류를 취급하는 히노야, 가쿠야 등 편집숍 밀집</li>
+              <li><strong>시모키타자와 & 코엔지 (빈티지)</strong> <br>시모키타자와(스트릿/어린 타겟), 코엔지(밀리터리/오리지널 데님 등 희소성 위주)</li>
+              <li><strong>아키하바라 / 이케부쿠로 (오타쿠)</strong> <br>애니메이트 본점, 피규어 숍, 선샤인 시티(원피스, 짱구), 세계 최대 규모 가챠숍 '가차포니스'</li>
+            </ul>
+          </div>
+          </div>
+        </div>
+        
+        <!-- TAB CONTENT: Food (JS-rendered from food_data.js) -->
+        <div class="tab-content" id="tokyo-food">
+          <div style="color:var(--text-3); padding:2rem; text-align:center;">맛집 데이터를 불러오는 중...</div>
+        </div>
+
+        <!-- TAB CONTENT: Places -->
+        <div class="tab-content" id="tokyo-places">
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>📸 도쿄 직접 찍은 사진</h3>
+              <span class="dist-tag">에디터 직캠</span>
+            </div>
+            <div class="photo-gallery">
+              <!-- 1번 사진: 후지산 -->
+              <div class="photo-item photo-wide fuji-highlight">
+                <img src="assets/tokyo/IMG_1731.JPEG" alt="비행기 창문에서 본 후지산" loading="lazy">
+              </div>
+              <div class="photo-item">
+                <img src="assets/tokyo/IMG_1562.JPEG" alt="도쿄 스카이트리" loading="lazy">
+              </div>
+              <div class="photo-item">
+                <img src="assets/tokyo/IMG_6150.JPEG" alt="도쿄 불꽃놀이와 유카타" loading="lazy">
+              </div>
+            </div>
+
+            <!-- 후지산 꿀팁 박스 -->
+            <div class="fuji-tip-box">
+              <div class="fuji-icon">🗻</div>
+              <div>
+                <h4>✈️ 귀국 비행기에서 후지산 보는 법</h4>
+                <p>도쿄에서 한국으로 돌아오는 비행기에서 <strong>왼쪽(A열) 창가 좌석</strong>을 예약하면 이륙 후 약 15~20분 뒤 후지산을 바로 눈앞에서 볼 수 있습니다. 맑은 날 오전 편 비행이라면 확률이 훨씬 높습니다. 위의 첫 번째 사진이 실제 귀국 편 기내에서 직접 포착한 장면입니다!</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>📍 가볼 만한 곳 (명소)</h3>
+            </div>
+            <ul class="clean-list">
+              <li><strong>도쿄역 (Tokyo Station)</strong><br>1914년 완공된 붉은 벽돌 건물. 밤 조명이 특히 아름다움. 도쿄역 그랑스타 지하 쇼핑도 놓치지 말 것.</li>
+              <li><strong>도쿄 스카이트리 (Skytree)</strong><br>세계 최고 높이 634m 방송탑. 아사쿠사 근처에 위치. 밑에서 올려다보는 각도가 특히 장관.</li>
+              <li><strong>시부야 스카이 (Shibuya Sky)</strong><br>시부야 스크램블 스퀘어 옥상 전망대. 도쿄 야경을 360도로 감상 가능.</li>
+              <li><strong>아사쿠사 센소지 (Senso-ji)</strong><br>도쿄에서 가장 오래된 절. 나카미세 전통 상점가와 함께 구경.</li>
+              <li><strong>신주쿠 오모이데요코초</strong><br>퇴근 후 직장인들이 모이는 좁은 꼬치구이 골목. 분위기 자체가 맛집.</li>
+            </ul>
+          </div>
+        </div>
+
+
+        <!-- TAB CONTENT: Hotel -->
+        <div class="tab-content" id="tokyo-hotel">
+
+          <!-- 📸 숙소 탭 사진 배너 -->
+          <div class="tab-photo-banner">
+            <img src="assets/tokyo/IMG_6171.JPEG" alt="도쿄 야간 도로" loading="lazy">
+          </div>
+
+          <div class="district-item reveal">
+            <div class="district-header">
+              <h3>🏨 도쿄 지역별 숙소 추천</h3>
+              <span class="dist-tag">에디터 큐레이션</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-2); margin-bottom:1rem; line-height:1.7;">야마노테선 주변 지역별로 가성비 높고 위치 좋은 호텔만 직접 골랐습니다. 호텔명을 누르면 아고다에서 바로 확인 가능합니다.</p>
+            <div class="hotel-grid">
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 에비스 (Ebisu)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">프린스 스마트 인 에비스</div>
+                  <div class="hotel-card-price">💴 2인 약 25만 원</div>
+                  <p class="hotel-card-desc">2020년 신축. 세련된 외관과 100% 무인 체크인 시스템. 에비스역 초근접.</p>
+                  <p class="hotel-card-tip">💡 근처 도쿄 스테이 호텔 오픈 예정 — 20만 원대라면 좋은 대안.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Prince+Smart+Inn+Ebisu" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 나카메구로 (Nakameguro)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">도미인 아넥스 야취 가미할 메구로</div>
+                  <div class="hotel-card-price">💴 2인 약 25만 원</div>
+                  <p class="hotel-card-desc">나카메구로 유일한 호텔. 다소 낡은 편이라 잠만 자는 여행자에게 적합.</p>
+                  <p class="hotel-card-tip">💡 스타벅스 리저브 로스터리 도쿄까지 도보 10초.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Dormy+Inn+Meguro" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 롯폰기 (Roppongi)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">램 롯폰기 (Remm Roppongi)</div>
+                  <div class="hotel-card-price">💴 2인 약 17만 원 — 최고 가성비</div>
+                  <p class="hotel-card-desc">30만 원 미만 예산에서 롯폰기 최선. 20만 원 중후반대와 비교해도 전혀 밀리지 않음.</p>
+                  <p class="hotel-card-tip">💡 모리미술관·국립신미술관 투어 또는 나이트라이프를 즐기는 분께 추천.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Remm+Roppongi" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 긴자 (Ginza)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">호텔 몬테레이 긴자</div>
+                  <div class="hotel-card-price">💴 2인 약 26만 원</div>
+                  <p class="hotel-card-desc">인플레이션으로 극악이 된 긴자에서 클래식한 디자인을 유지하며 20만 원대를 지키는 소중한 선택지.</p>
+                  <p class="hotel-card-tip">💡 일정의 70% 이상을 명품·하이엔드 쇼핑에 쓸 분께 추천.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Hotel+Monterey+Ginza" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 도쿄역 (Tokyo Station)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">슈퍼 호텔 프리미어 도쿄 스테이션</div>
+                  <div class="hotel-card-price">💴 2인 약 27만 원</div>
+                  <p class="hotel-card-desc">일본 전역 100개 이상 체인의 프리미어 등급. 가성비 비즈니스 호텔 중 퀄리티 최상위권.</p>
+                  <p class="hotel-card-tip">💡 신칸센·버스로 디즈니랜드·근교 소도시 당일치기 여행에 최적.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Super+Hotel+Premier+Tokyo+Station" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 우에노 (Ueno)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">호텔 레솔 우에노</div>
+                  <div class="hotel-card-price">💴 2인 약 25만 원</div>
+                  <p class="hotel-card-desc">개업 5년차, 도쿄 비즈니스 호텔 중 손꼽히는 청결도. 우에노역 도보 2~3분.</p>
+                  <p class="hotel-card-tip">💡 나리타 공항(스카이라이너)·우에노 공원·박물관 투어에 최적.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Hotel+Resol+Ueno" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 아사쿠사 (Asakusa)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">오모3 아사쿠사 by 호시노 리조트</div>
+                  <div class="hotel-card-price">💴 2인 약 23만 원</div>
+                  <p class="hotel-card-desc">일본 최고급 리조트 체인 캐주얼 라인. 방은 좁지만 청결도와 접객 서비스 신뢰도가 매우 높음.</p>
+                  <p class="hotel-card-tip">💡 센소지 전통 거리 + 나리타/하네다 공항 직통 열차 이용에 유리.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=OMO3+Asakusa+Hoshino" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 시나가와 (Shinagawa)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">시나가와 프린스 호텔</div>
+                  <div class="hotel-card-price">💴 특가 시 20만 원대 노릴 것</div>
+                  <p class="hotel-card-desc">하네다 공항 20분 거리. 볼링장·IMAX·아쿠아리움까지 갖춘 테마파크급 복합 호텔.</p>
+                  <p class="hotel-card-tip">💡 평소 30만 원 초과 — 할인가 풀릴 때 노리는 것이 핵심.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Shinagawa+Prince+Hotel" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 신주쿠 (Shinjuku)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">WPU 신주쿠 (WPU Shinjuku)</div>
+                  <div class="hotel-card-price">💴 2인 20만 원대 유지</div>
+                  <p class="hotel-card-desc">오픈 약 2년 된 신축급. 신주쿠역 초근접이지만 가부키초 중심가와는 거리를 두어 쾌적.</p>
+                  <p class="hotel-card-tip">💡 신주쿠 중심에 묵고 싶지만 치안·청결을 동시에 챙기고 싶은 분께.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=WPU+Shinjuku" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+              <div class="hotel-card">
+                <div class="hotel-card-area">📍 시부야 (Shibuya)</div>
+                <div class="hotel-card-body">
+                  <div class="hotel-card-name">올라이프 시부야 (Allife Shibuya)</div>
+                  <div class="hotel-card-price">💴 2인 20만 원대 유지</div>
+                  <p class="hotel-card-desc">오픈 1년 남짓 파릇파릇한 신축. 시부야 파르코 바로 앞 금싸라기 입지. 내부 상큼하고 깔끔.</p>
+                  <p class="hotel-card-tip">💡 트렌디한 스트릿 패션·핫플 쇼핑을 즐기는 분께 완벽한 선택.</p>
+                </div>
+                <div class="hotel-card-footer">
+                  <a href="https://www.agoda.com/ko-kr/search?text=Allife+Shibuya" target="_blank" class="hotel-agoda-btn">🔗 아고다에서 예약하기</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="district-item reveal">
+            <div class="district-header"><h3>🔍 전체 도쿄 숙소 검색</h3></div>
+            <div class="link-tags" style="flex-wrap:wrap; gap:0.6rem;">
+              <a href="https://www.agoda.com/ko-kr/search?city=17254" target="_blank" class="tag-link" style="border-color:var(--accent);">👑 아고다 — 도쿄 전체 검색</a>
+              <a href="https://www.booking.com/searchresults.ko.html?city=-246227" target="_blank" class="tag-link">부킹닷컴 — 도쿄</a>
+              <a href="https://kr.trip.com/hotels/list?city=294217" target="_blank" class="tag-link">트립닷컴 — 도쿄</a>
             </div>
           </div>
         </div>
+
+
+
       </div>
     </section>
 
@@ -208,30 +709,478 @@
         <h2 class="section-title">오사카 (Osaka)</h2>
         <p class="vision-lead">먹다 망한다는 쿠이다오레의 도시. 화려하고 친근한 곳.</p>
         
+        <div class="tab-menu" style="margin-top: 2rem;">
+          <button class="tab-btn active" data-tab="osaka-shopping">🛍️ 쇼핑 & 번화가</button>
+          <button class="tab-btn" data-tab="osaka-food">🐙 맛집</button>
+          <button class="tab-btn" data-tab="osaka-places">📍 가볼 만한 곳 (명소/근교)</button>
+          <button class="tab-btn" data-tab="osaka-hotel">🏨 숙소 추천</button>
+        </div>
+
         <div class="city-grid reverse">
           <div class="city-content">
-            <div class="info-block">
-              <h3>📍 가볼 만한 곳 (명소 & 쇼핑)</h3>
-              <ul>
-                <li><strong>도톤보리 & 신사이바시:</strong> 글리코상 앞 인증샷은 기본. 끝없이 이어지는 쇼핑 아케이드.</li>
-                <li><strong>오사카 성:</strong> 아름다운 랜드마크. 주변 공원 산책도 강력 추천.</li>
-                <li><strong>우메다 스카이 빌딩:</strong> 아름다운 오사카 야경을 저렴하게 즐길 수 있는 곳.</li>
-              </ul>
+            
+            <!-- TAB CONTENT: Shopping -->
+            <div class="tab-content active" id="osaka-shopping">
+              <div class="shopping-districts">
+
+                <!-- 1. 텐노지 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>1. 텐노지 (Tennoji)</h3>
+                    <span class="dist-tag">관광객 적어 재고 넉넉한 꿀스팟</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>미오 쇼핑몰 (MIO) 본관</strong><br>
+                      1F: 빔즈(스니커즈 종류 多), 니들스, 카브엠트, 금자안경<br>
+                      4~5F: 프랑프랑, 유니클로, GU, 가차숍<br>
+                      <span style="color:var(--accent-2); font-weight:600;">6F (캐릭터 성지):</span> 도토리 공화국(지브리), 점프숍, 짱구 시네마 퍼레이드, 산리오<br>
+                      8F: 무인양품, ABC마트 (일본 라인업 단독 상품 확인 추천)
+                    </li>
+                    <li>
+                      <strong>미오 플라자관</strong><br>
+                      2~3F: 비밍(Bming), 로프트(Loft)
+                    </li>
+                    <li>
+                      <strong>아베노 하루카스 — 킨테츠 백화점</strong><br>
+                      1F: 이세이미야케 바오바오(BAOBAO) 🛍️ <em>외국인 관광객이 적어 다른 매장보다 재고가 넉넉할 확률이 높음</em><br>
+                      3F: 비비안 웨스트우드 레드라벨 (일본 내수용 라인)
+                    </li>
+                    <li>
+                      <strong>후프 쇼핑몰 (Hoop)</strong><br>
+                      2F: 요시다 포터(Porter) 💼 <em>난바 파르코·우메다 매장에 비해 손님이 거의 없어 여유롭게 인기 아이템 득템 가능</em><br>
+                      기타: 디절, 아디다스 대형 매장, 오니츠카 타이거
+                    </li>
+                    <li>
+                      <strong>큐즈몰 (Q's Mall)</strong><br>
+                      2F: 온러닝(On Running 인기 모델 상시 구비), 우디 하우스(단톤·니들스 호피 저지 등 네펜데스 계열 편집숍), ABC마트 그랜드 스테이지<br>
+                      3F: 캐릭터 타운(무기와라 스토어 — 원피스 공식숍 등), 빅카메라(가전/게임), 기고(GIGO 게임센터)
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 2. 난바 & 신사이바시 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>2. 난바 & 신사이바시 (Namba & Shinsaibashi)</h3>
+                    <span class="dist-tag">오사카 쇼핑의 중심</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>다이마루 백화점</strong><br>
+                      4F: 모마 디자인 스토어(MoMA) 🧢 <em>전 세계 몇 안 되는 매장. 'MoMA × 뉴에라 콜라보 캡' 강력 추천(리셀가 형성 품목)</em>, 비비안 웨스트우드 맨/레드라벨, 바오바오 (5% 백화점 쿠폰 적용 가능)
+                    </li>
+                    <li>
+                      <strong>난바 파르코 (PARCO)</strong><br>
+                      1~3F: 사카이(Sacai), 컬러(Kolor), 유니클로 대형 매장(지하1F~4F 규모), 스튜디오스 우먼즈(토가 액세서리 多)<br>
+                      5~6F (캐릭터존): 농담곰 마켓, 키디랜드, 치이카와숍, 짱구숍, 고질라 스토어
+                    </li>
+                    <li>
+                      <strong>난바 파크스 (Namba Parks)</strong><br>
+                      2F: 히스테릭 글래머, 스튜디오스(니들스·와코마리아 등 일본 브랜드 특화)<br>
+                      4F: 레그태그(RAGTAG 세컨핸드), 로얄 플래시(미하라 야스히로·세인트 마이클 다수), 비바(BIBA — 니들스 별주 모델 추천), 프릭스 스토어
+                    </li>
+                    <li>
+                      <strong>난바 시티 (Namba City) 지하 1층 편집숍 벨트</strong><br>
+                      빔즈, 어반 리서치, 저널 스탠다드, 유나이티드 애로우즈, 아담 앤 로페
+                    </li>
+                    <li>
+                      <strong>에디온 (EDION) 난바점</strong><br>
+                      6F 니폰 사케숍: 난바에서 닷사이 23(Dassai 23)이 가장 저렴하기로 입소문 난 곳 🍶<br>
+                      7F 네버랜드: 건프라, 피규어, 산리오, 게임 용품 총집합
+                    </li>
+                    <li>
+                      <strong>난바 워크 (지하상가)</strong><br>
+                      킨달(Kindal 중고 명품), 도토리 공화국
+                    </li>
+                    <li>
+                      <strong>북오프 플러스 (Book Off Plus)</strong><br>
+                      단순 중고 서점을 넘어 대규모 중고 의류 및 스트릿/일본 브랜드 의류 라인업과 가성비 피규어가 가득한 초대형 매장
+                    </li>
+                    <li>
+                      <strong>신사이바시 상점가 (아케이드 거리)</strong><br>
+                      홈게임 / 홈게임 플러스 (한정판 및 온러닝·호카 스니커즈 전문점)<br>
+                      미즈노(Mizuno — 일본 현지가가 훨씬 저렴한 웨이브 프로페시 라인 추천)<br>
+                      fr2 (래빗 로고 스트릿 브랜드), 케이스티파이, 뉴발란스/나키이 대형 플래그십
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 3. 아메리카 무라 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>3. 아메리카 무라 (America Mura)</h3>
+                    <span class="dist-tag">스트릿 & 하이엔드 중고 성지</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>크롬하츠 오사카 (Chrome Hearts)</strong><br>
+                      매장 전체가 독점 인테리어로 구성된 오사카 대표 크롬하츠 매장 (나머지 한 곳은 우메다)
+                    </li>
+                    <li>
+                      <strong>편집숍 벨트</strong><br>
+                      더 얼파시네이트 (The R Fascinate): 요지 야마모토·미하라 야스히로·네이버후드 등 하이엔드 일본 브랜드 전문<br>
+                      가든 (Garden): 후미토 간류, 살로몬 취급<br>
+                      블랙 아이 패치 (Black Eye Patch): 일본 스트릿 씬의 대세 브랜드
+                    </li>
+                    <li>
+                      <strong>세컨핸드 (중고 명품/스트릿) 매장</strong><br>
+                      트랙팩 스테일 (2nd hands): 3층 규모, 정리가 매우 잘 되어 있으며 일본 브랜드 구제 득템 가능<br>
+                      링칸 (Rinkan) / 시커 (Seeker): 크롬하츠 및 고가 명품 의류 중고 매물이 가장 많은 곳
+                    </li>
+                    <li style="grid-column: 1 / -1;">
+                      <div class="warning-box" style="border-color: rgba(212,149,90,0.4); background: rgba(212,149,90,0.06);">
+                        💡 <strong>급할 때 화장실 꿀팁:</strong> 아메무라 특성상 공중화장실이 없으므로, 급할 때는 <strong>'빅스텝(Big Step)'</strong> 쇼핑몰 내부 화장실을 이용!
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 4. 오렌지 스트리트 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>4. 오렌지 스트리트 (Orange Street)</h3>
+                    <span class="dist-tag">하이엔드 편집숍 & 데님 성지</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>누비안 오사카 (NUBIAN)</strong><br>
+                      인테리어가 훌륭한 하이엔드 편집숍. 언더커버, 마스터마인드, '누비안 × 니들스 별주 모델' 셔츠/팬츠 강력 추천
+                    </li>
+                    <li>
+                      <strong>서큘레이터 서플라이 (Circulate Supply)</strong><br>
+                      저널 스탠다드 직원들이 직접 소장·착용했던 옷을 위탁 판매하는 독특한 세컨핸드 숍 👔
+                    </li>
+                    <li>
+                      <strong>더 그라운드 포 (The Ground Depot)</strong><br>
+                      카브엠트·세인트 마이클 취급 / 후지와라 히로시의 향수·립밤 브랜드 <strong>'래토(Retaw) × 프라그먼트 콜라보 립밤'</strong> 선물용 강추 💄
+                    </li>
+                    <li>
+                      <strong>와코마리아 성지 — 킹즈 (Kings)</strong><br>
+                      상품의 80% 이상이 와코마리아(Wacko Maria) 제품. 오사카에서 해당 브랜드를 보기에 가장 좋은 숍
+                    </li>
+                    <li>
+                      <strong>오사카 파이브 (Osaka 5) 데님 브랜드</strong><br>
+                      스튜디오 다치산, 리얼 맥코이(The Real McCoy's — 아메카지 끝판왕), 빌리지(풀카운트·슈가케인·버즈릭슨 복각 브랜드 편집숍)
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 5. 우메다 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>5. 우메다 (Umeda)</h3>
+                    <span class="dist-tag">백화점 & 쇼핑몰 허브</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>루쿠아 본관 (LUCUA)</strong><br>
+                      7F: 스튜디오스 멘즈 / lhp 편집숍 <em>('lhp × 니들스 별주 저지' 구매 스팟)</em>
+                    </li>
+                    <li>
+                      <strong>루쿠아 1100 (LUCUA 1100)</strong><br>
+                      8F: 노스페이스, 나이젤 카본(Nigel Cabourn), 레드윙 플래그십
+                    </li>
+                    <li>
+                      <strong>그랜드 프런트 오사카 (Grand Front)</strong><br>
+                      남관 1F: 크롬하츠 (오사카 2곳 중 하나. 아메무라보다 한산하여 꿀매물 多)<br>
+                      남관 1~3F: 앤드원더(And Wander), 포터(Porter 대형), 비숍(Bshop), 칩스
+                    </li>
+                    <li>
+                      <strong>한큐 맨즈 5층</strong><br>
+                      '게러지 D' 편집숍 (오라리·코모리·더블렛 취급), 준야 와타나베, 멘즈 꼼데가르송 플레이 라인
+                    </li>
+                    <li>
+                      <strong>우메다 세컨핸드 골목</strong><br>
+                      킨달(Kindal), 세컨드 스트리트, 브링(Bring) 매장들이 한 골목에 모여 하이엔드 중고 쇼핑 최적화 코스
+                    </li>
+                    <li>
+                      <strong>로프트맨 (Loftman)</strong><br>
+                      아메카지 감성의 대형 편집숍 (아크테릭스, 코모리, 다이와피어39 등 입점)
+                    </li>
+                    <li style="grid-column: 1 / -1;">
+                      <div class="fuji-tip-box" style="margin-top:0;">
+                        <div class="fuji-icon">🔥</div>
+                        <div>
+                          <h4>숨겨진 끝판왕 — 미드 이스트 (Mid East)</h4>
+                          <p><strong>위치:</strong> 허비스 플라자(Herbis Plaza) 건물 지하 1층<br>
+                          입구는 작지만 미로처럼 넓은 숨겨진 스팟. 미하라 야스히로 공식 매장 수준으로 제품이 오사카 최다 보유. 다른 곳에서 품절된 레디메이드·세인트 마이클 등 희귀 아이템이 남아있는 <strong>아는 사람만 가는 핵꿀팁 장소.</strong></p>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 6. 번외: 라라포트 엑스포 시티 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>6. 번외: 라라포트 엑스포 시티 (LaLaport Expo City)</h3>
+                    <span class="dist-tag">오사카 재방문자 추천 · 우메다에서 지하철 50분</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li style="grid-column: 1 / -1;">
+                      '태양의 탑' 관람과 동시에 이용 가능한 초거대 복합 쇼핑몰. <strong>슈퍼스포츠 제비오</strong>(오타니 유니폼·온러닝 등), <strong>삭스바</strong>(포터 제품 多), <strong>로프트</strong> 등을 한 건물에서 하루 종일 해결 가능한 거대 쇼핑 코스.
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
             </div>
-            <div class="info-block">
-              <h3>🐙 현지인 찐 맛집 / 핫플</h3>
-              <ul>
-                <li><strong>우라난바 (뒷골목 난바):</strong> 관광객보다 현지 2030이 많이 찾는 트렌디하고 저렴한 이자카야 골목.</li>
-                <li><strong>쿠로몬 시장:</strong> 싱싱한 해산물과 길거리 음식을 먹으면서 돌아다니기 좋은 곳.</li>
-              </ul>
+
+            <!-- TAB CONTENT: Food -->
+            <div class="tab-content" id="osaka-food">
+
+              <!-- 오사카 맛집 전체 소개 배너 -->
+              <div class="osaka-food-intro">
+                <span class="food-intro-icon">🐙</span>
+                <div>
+                  <strong>오사카는 어디든 실패 없는 맛의 도시입니다.</strong><br>
+                  길거리 노포 하나하나가 수십 년 전통. 일본 여행 중 가장 많이 먹고, 가장 적게 후회하는 도시 — 오사카에서는 그냥 들어가도 됩니다.
+                </div>
+              </div>
+
+              <div class="shopping-districts">
+
+                <!-- 1. 아침 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>🌅 아침 식사 추천</h3>
+                    <span class="dist-tag">오전 일찍 오픈 · 조식 특화</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>완나마나 오사카점 (Wanamana)</strong>
+                      <em class="food-time">07:00 ~ 17:30</em><br>
+                      대만식 조식 세트 (또우장·딴빙·주먹밥). 간장 베이스 순두부(또우장)에 중국식 튀김빵(요우티아오)을 적셔 먹는 조합이 환상적. 깔끔한 카페 감성.
+                    </li>
+                    <li>
+                      <strong>나가무라야 고로케 (中村屋)</strong>
+                      <em class="food-time">09:00 오픈 · 텐진바시스지 상점가</em><br>
+                      100엔 감자 고로케. 돼지 기름(라드)으로 튀긴 수십 년 전통 노포. 삼겹살 기름에 튀긴 듯 극강의 고소함.
+                    </li>
+                    <li>
+                      <strong>우오이치 식당 (魚市食堂)</strong>
+                      <em class="food-time">06:00 ~ 09:00 · 키즈 도매시장 내부</em><br>
+                      단 3시간만 영업하는 카이센동 끝판왕. 특상 카이센동 (우니·참치·연어·생새우). 도톰하게 썰어 씹을수록 단맛·감칠맛 폭발. <span class="food-tip">⚠️ 기본 1시간 웨이팅 — 새벽 5시 반 오픈런 권장</span>
+                    </li>
+                    <li>
+                      <strong>나카오카 커피 나카노시마 (中岡珈琲)</strong>
+                      <em class="food-time">평일 07:30 오픈 · 요도야바시역 근처</em><br>
+                      40년 전통 복고풍 카페(키사텐). 모닝 세트(에그 샌드위치·팬케이크·블랙커피). 전자담배만 허용해 쾌적하며 시럽 뿌린 폭신 팬케이크가 아침의 여유를 선사.
+                    </li>
+                    <li>
+                      <strong>우동 큐타로 (UDON KYUTARO)</strong>
+                      <em class="food-time">07:00 오픈 · 혼마치 오피스가 셔터 골목</em><br>
+                      서서 빠르게 먹는 타치구이 스타일. 붓카케 우동·국물 우동·수제 튀김. 숙성면을 사용해 굵고 부드러운 면발과 진한 멸치/가쓰오 육수.
+                    </li>
+                    <li>
+                      <strong>오니기리 고리짱 나가자키초 본점</strong>
+                      <em class="food-time">07:00 오픈</em><br>
+                      수제 삼각주먹밥 (추천: 계란노른자 소고기·연어알 연어구이). 일반의 2배 크기로 속이 꽉 참. <span class="food-tip">💡 남은 밥에 다시 육수+와사비로 오차즈케 마무리 강추</span>
+                    </li>
+                    <li>
+                      <strong>카에루 스탠드 (Kaeru Stand)</strong>
+                      <em class="food-time">평일 07:00 / 주말 07:30 · 오사카성 부근 주택가</em><br>
+                      테이크아웃 전용. 계란말이 튀김 샌드위치(겉바속촉)·생과일 크림 샌드위치. 우스터 소스와의 조합이 완벽.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 2. 점심 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>☀️ 점심 한정 추천</h3>
+                    <span class="dist-tag">오후 라스트오더 주의</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>미투군노 마가리 쇼크도</strong>
+                      <em class="food-time">10:00 ~ 14:00 · 나카스 주택가 (4시간만 영업)</em><br>
+                      간판도 없는 숨은 맛집. 무지막지하게 두꺼운 차슈 덩어리 — 젓가락만 대도 으스러지는 극도의 부드러움. <span class="food-tip">💡 알싸한 스파이시 시즈닝 추가 필수</span>
+                    </li>
+                    <li>
+                      <strong>츠루하시 마구로 식당 (鶴橋まぐろ食堂)</strong>
+                      <em class="food-time">10:30 ~ 13:00 · 츠루하시 한인타운 시장</em><br>
+                      무자비한 양의 생참치 덮밥 (~2만원대 극강 가성비). 중뱃살·육회·타타키. 불향 입힌 타타키는 스테이크 맛. <span class="food-tip">💡 새콤달콤 스시밥 선택 강력 추천</span>
+                    </li>
+                    <li>
+                      <strong>니쿠 산구르망 (오사카 텐만구 인근)</strong>
+                      <em class="food-time">평일 점심 영업 / 금토일 저녁까지</em><br>
+                      검은 데미글라스 소스 햄버그 스테이크. 손 대면 육즙이 쏟아지는 촉촉한 식감. 독특한 검은 소스는 산미·짭짤함이 강조되어 밥반찬으로 기가 막힘. <span class="food-tip">💡 C세트 소 혀구이 추가 추천</span>
+                    </li>
+                    <li>
+                      <strong>이치후지 식당 (1959년 노포 · 오사카 텐만구)</strong>
+                      <em class="food-time">점심 장사만 진행</em><br>
+                      니쿠스이(소고기 무국 풍 현지식) + 다시마키(계란말이) 정식. 60년 전통 로컬 화석 맛집. 묵직한 소고기 육수와 다시 머금은 짭조름한 계란말이의 전통 가정식.
+                    </li>
+                    <li>
+                      <strong>사루 식당 (혼마치 오피스가)</strong>
+                      <em class="food-time">점심 특선 운영</em><br>
+                      돈테키(돼지고기 스테이크) 정식. 인근 직장인들이 매일 줄 서는 곳. 새콤한 타래 소스·두툼한 돼지 스테이크·거대한 반숙 오믈렛. <span class="food-tip">💡 밥 무한 리필급 초가성비</span>
+                    </li>
+                    <li>
+                      <strong>고메 또 미지 (米と水)</strong>
+                      <em class="food-time">점심 한정 런치 (밤에는 이자카야)</em><br>
+                      정갈한 일식 반찬 + 소금 오니기리 무한리필. 매장에 쌀포대가 쌓여 있을 정도로 쌀 퀄리티에 진심인 집.
+                    </li>
+                    <li>
+                      <strong>체디 루앙 요도야바시 (Chedi Luang)</strong>
+                      <em class="food-time">점심 한정 런치 뷔페 · 요도야바시역 인근</em><br>
+                      고급 태국 요리 런치 뷔페 (1,680엔). 쏨땀·팟타이·해물 샐러드·코코넛 카레 등 태국 현지 수준 고퀄리티. <span class="food-tip">⚠️ 3일 전 예약 필수</span>
+                    </li>
+                    <li>
+                      <strong>디홀 카레 (Dhole · 1989년 노포 · 오사카성 근처)</strong>
+                      <em class="food-time">노포 카레 전문점</em><br>
+                      믹스 카레 (히레카츠·새우카츠·고로케 토핑). 수많은 야채를 오랫동안 끓여낸 깊은 풍미와 은은한 단맛의 정통 일식 카레. <span class="food-tip">💡 두툼한 히레카츠 토핑 강력 추천</span>
+                    </li>
+                    <li>
+                      <strong>하쿠긴테이 (혼마치 오피스가)</strong>
+                      <em class="food-time">점심 영업 위주</em><br>
+                      매운 시금치 카레. 단맛이 감돌다 향긋한 시금치 향과 은은한 매운맛이 탁 치고 올라오는 중독성 강한 카레. 한국인 입맛에 딱 맞는 맵기 밸런스.
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 3. 저녁 & 심야 라멘 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>🌙 저녁 식사 & 심야 라멘</h3>
+                    <span class="dist-tag">저녁 핫플 · 라멘 명가</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>토라노스미카 (난바 인근)</strong>
+                      <em class="food-time">저녁 22:30까지</em><br>
+                      창작 덴푸라(튀김) 정식. 김 튀김+다진 참치, 마파두부 튀김, 치즈 아스파라거스 등 이색 코스. <span class="food-tip">💡 밥·명란젓 무한리필 미친 가성비</span>
+                    </li>
+                    <li>
+                      <strong>오코노미야키 사쿠라 (우메다 신메이한가 지하 · 60년 노포)</strong><br>
+                      돼지고기 네기야키(파 오코노미야키). 핫케이크처럼 부드러운 반죽 속 파·양배추 듬뿍. 1인 혼밥석 철판에서 직관 가능.
+                    </li>
+                    <li>
+                      <strong>곤베 호르몬 우동 (신세카이 시장 골목 · 80년 전통)</strong><br>
+                      호르몬 야키소바·내장 조림·내장 스프. 잡내 없이 쫄깃한 소 내장(허파·염통·곱창)을 철판에 볶아 시원한 술안주로 완벽. 정겨운 할아버지 두 분 운영.
+                    </li>
+                    <li>
+                      <strong>오미야 본점 (신세카이 츠텐카쿠 타워 앞 · 77년 노포)</strong>
+                      <em class="food-time">~19:30 마감</em><br>
+                      쿠시카츠 모듬. 핫도그처럼 두툼하고 폭신한 튀김옷이 시그니처인 원조 노포. <span class="food-tip">⚠️ 소스는 위생상 딱 한 번만 찍는 룰</span>
+                    </li>
+                    <li>
+                      <strong>난반 식당 본점</strong><br>
+                      닭다리살 치킨 난반 + 키미 카레 세트. 초촉하고 육즙 가득한 가라아게에 녹진한 타르타르 소스. <span class="food-tip">💡 무료 갓절임 볶음(볶음김치 맛)이 느끼함을 잡아줌</span>
+                    </li>
+                    <li>
+                      <strong>민나노 차오우 파라다이스</strong><br>
+                      돼지고기 김치 볶음밥 (9번 메뉴). 오직 볶음밥 하나만 전문으로 볶는 이색 중식당. 중식 화력의 고슬고슬한 계란 볶음밥 위에 매콤 김치 고기볶음+반숙란.
+                    </li>
+                    <li>
+                      <strong>마루데 산카쿠 (도미 라멘 전문)</strong><br>
+                      도미 라멘 세트 (도미 백탕 라멘 + 도미 밥). 거품 낸 카푸치노처럼 부드럽고 진한 도미 곰탕 국물. 비린 맛 전혀 없고 고소한 풍미 가득.
+                    </li>
+                    <li>
+                      <strong>라멘 토키아</strong><br>
+                      매운 츠케멘 (2단계 추천). 오사카 최고의 츠케멘 명가. 탱글한 면발과 짜지 않은 묵직한 감칠맛 육수. <span class="food-tip">💡 면 다 먹은 뒤 다시 밥을 말면 로제 리조또 맛으로 변하는 마법</span>
+                    </li>
+                    <li>
+                      <strong>멘야 호무기</strong><br>
+                      매콤한 미소 비빔 소바 (마제소바). 쫀득한 면발에 치토스 같은 알싸한 매콤 양념과 닭고기가 버무려진 맛. 마라 향 칼칼함이 입맛을 돋움. <span class="food-tip">💡 라멘집 중 원픽</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <!-- 4. 디저트 -->
+                <div class="district-item reveal">
+                  <div class="district-header">
+                    <h3>🍰 오사카 필수 디저트</h3>
+                    <span class="dist-tag">식사 후 코스 완성</span>
+                  </div>
+                  <ul class="clean-list">
+                    <li>
+                      <strong>하브스 우메다점 (HARBS)</strong><br>
+                      밀 크레이프 케이크 + 샤인머스캣 자스민 티. 겹겹이 쌓인 반죽 속 생크림과 키위·딸기·바나나 생과일의 상큼함이 조화. 일본 짭짤한 음식을 한 입으로 정화하기 완벽.
+                    </li>
+                    <li>
+                      <strong>그루니에 (Grenier)</strong><br>
+                      크림 브륄레 밀페유. 테이크아웃 전용. 토치로 그을린 달고나처럼 바삭한 파이 속에 묵직한 고급 커스터드 바닐라 크림이 끝까지 꽉 차 있는 달콤한 묵직함.
+                    </li>
+                    <li>
+                      <strong>키아스 소혼포 주소역점 (1948년 노포)</strong><br>
+                      미타라시 당고 (2단계 굽기 추천). 즉석 구워 불 맛 낸 뒤 특제 소스에 적심. 조청 같은 진득함 속 간장+은은한 단맛(단짠)이 쫄깃한 떡과 완벽하게 어우러짐.
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
             </div>
-            <div class="info-block">
-              <h3>🚅 근교 일정 추천 (교토)</h3>
-              <ul>
-                <li><strong>4박 5일 이상이라면:</strong> 일정 중 <strong>교토 1박 2일</strong> 추가를 강력 추천합니다! (오사카에서 전철로 약 50분)</li>
-                <li><em>(※ 교토 여행 핵심 코스 및 핫플 정보는 곧 업데이트됩니다)</em></li>
-              </ul>
+
+            <!-- TAB CONTENT: Places -->
+            <div class="tab-content" id="osaka-places">
+              <div class="info-block">
+                <h3>📍 필수 명소</h3>
+                <ul>
+                  <li><strong>오사카 성:</strong> 아름다운 랜드마크. 주변 공원 산책도 강력 추천.</li>
+                  <li><strong>우메다 스카이 빌딩 / 하루카스 300:</strong> 오사카를 대표하는 최고의 야경 스팟.</li>
+                </ul>
+              </div>
+              <div class="info-block" style="margin-top: 2rem;">
+                <h3>🚅 근교 일정 추천 (교토)</h3>
+                <ul>
+                  <li><strong>4박 5일 이상이라면:</strong> 일정 중 <strong>교토 1박 2일</strong> 추가를 강력 추천합니다! (오사카에서 전철로 약 50분)</li>
+                  <li><em>(※ 교토 여행 핵심 코스 및 핫플 정보는 곧 업데이트됩니다)</em></li>
+                </ul>
+              </div>
             </div>
+
+            <!-- TAB CONTENT: Hotel -->
+            <div class="tab-content" id="osaka-hotel">
+              <div class="district-item reveal">
+                <div class="district-header">
+                  <h3>🏨 오사카 숙소 추천 가이드</h3>
+                  <span class="dist-tag">위치 × 가격 기준</span>
+                </div>
+                <ul class="clean-list">
+                  <li><strong>숙소 위치 우선순위</strong><br>오사카는 <strong>난바(難波)</strong> 또는 <strong>우메다(梅田)</strong> 근처가 핵심입니다. 도톤보리·신사이바시 쇼핑권은 난바, 쇼핑몰·교통허브는 우메다가 유리합니다.</li>
+                  <li><strong>가성비 추천 구역</strong><br>난바 / 신이마미야 / 덴노지 — 우메다보다 저렴하고 도보 권내 맛집과 관광지가 몰려 있어 오사카 첫 방문자에게 최적입니다.</li>
+                </ul>
+              </div>
+
+              <div class="district-item reveal">
+                <div class="district-header">
+                  <h3>💴 가격대별 추천 숙소 유형</h3>
+                </div>
+                <ul class="clean-list">
+                  <li>
+                    <strong>💚 저예산 (1~3만 엔/박)</strong><br>
+                    캡슐호텔 / 게스트하우스 — 신이마미야·덴노지 근처에 깔끔한 캡슐호텔이 많습니다. 도미토리형 게스트하우스는 외국인 여행자와 교류하기에도 좋습니다.
+                  </li>
+                  <li>
+                    <strong>💛 중간 (3~7만 엔/박)</strong><br>
+                    비즈니스 호텔 (도요코인, 아파호텔, 슈퍼호텔 등) — 난바·우메다 도보권 내 위치한 체인 호텔이 가성비 최고. 조식 포함 옵션 추천.
+                  </li>
+                  <li>
+                    <strong>❤️ 프리미엄 (7만 엔+/박)</strong><br>
+                    콘래드 오사카 (우메다), 세인트 레지스 오사카, W 오사카 — 도톤보리 야경과 럭셔리 서비스를 동시에. 특별 여행에 추천.
+                  </li>
+                  <li>
+                    <strong>🎌 에디터 추천 스타일</strong><br>
+                    <em>"오사카는 난바 근처에 잡는 게 이동이 가장 편합니다. 도톤보리도 걸어서 5분, 신사이바시도 걸어서 10분. 첫 오사카라면 난바 주변 비즈니스호텔을 추천드립니다!"</em>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="district-item reveal">
+                <div class="district-header">
+                  <h3>🔍 숙소 예약 바로가기</h3>
+                </div>
+                <div class="link-tags" style="flex-wrap:wrap; gap:0.6rem;">
+                  <a href="https://www.agoda.com/ko-kr/search?city=5784" target="_blank" class="tag-link" style="border-color:var(--accent);">👑 아고다 — 오사카 호텔 검색</a>
+                  <a href="https://www.booking.com/searchresults.ko.html?city=-240905" target="_blank" class="tag-link">부킹닷컴 — 오사카</a>
+                  <a href="https://kr.trip.com/hotels/list?city=285" target="_blank" class="tag-link">트립닷컴 — 오사카</a>
+                </div>
+              </div>
+            </div>
+
           </div>
           <div class="city-img-grid">
             <div class="city-img-card main-img"><img src="assets/harukas.jpg" alt="오사카 아베노 하루카스 전망대" /></div>
@@ -316,8 +1265,34 @@
     </div>
   </footer>
 
+  <!-- MOBILE BOTTOM NAV BAR -->
+  <nav class="mobile-bottom-nav" aria-label="하단 모바일 네비게이션">
+    <button class="mbn-item active" data-page="#home">
+      <span class="mbn-icon">🏠</span>
+      <span>홈</span>
+    </button>
+    <button class="mbn-item" data-page="#tips">
+      <span class="mbn-icon">💡</span>
+      <span>꿀팁</span>
+    </button>
+    <button class="mbn-item" data-page="#tokyo">
+      <span class="mbn-icon">🗼</span>
+      <span>도쿄</span>
+    </button>
+    <button class="mbn-item" data-page="#osaka">
+      <span class="mbn-icon">🏯</span>
+      <span>오사카</span>
+    </button>
+    <button class="mbn-item" data-page="#guestbook">
+      <span class="mbn-icon">📝</span>
+      <span>방명록</span>
+    </button>
+  </nav>
+
   <!-- Firebase SDK -->
   <script type="module" src="app.js"></script>
+  <script src="food_data.js"></script>
   <script src="main.js"></script>
 </body>
 </html>
+
